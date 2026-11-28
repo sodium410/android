@@ -193,6 +193,7 @@ ok why not ssl pinning for laptops ?
 - tried and failed HPKP locked users out of website for months.
 - on phone no browser inspect to view apps traffic requests, ssl pinning helps keep this private.
 - Phones are more susceptible, example : govt spying by pushing mal root cert in public wifis unpinned apps handed over creds to attacker.
+- Chromes or other browser app have an exception of pinning for its own domains say static.google.com  
 Tools: Burp, proxyman(mac only), mitmproxy, charles proxy, fiddler etc.  
 
 **How to bypass**
@@ -204,6 +205,18 @@ requires root and access to /system which is denied in latest API 30+ - addition
 Mobsf-->Start dynamic analysis  
 try both older app and newer versions - helps if any exported activities with flags/sensitive info- nothing much  
 configure burp on mobsf to capture requests for analysis  
+
+**Burp setup and bypass ssl pinning**  
+install burp, copy burp ca into the phone drag drop install cert  
+configure phone proxy to burp and open browser on device to see if traffic hits burp  
+If NO ssl pinning - the target app should work fine though burp and traffic should appear proxy logs  
+If SSL Pinning the app should crash  
+
+**Proxyman usage**  
+Better because one click solution to install certificate on the device  
+it auto detects the device, click override avd proxy and configure proxy on device  
+since we have burp prof- better to ignore this and go with burp  
+
 
 
 
