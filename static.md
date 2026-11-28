@@ -194,10 +194,19 @@ ok why not ssl pinning for laptops ?
 - on phone no browser inspect to view apps traffic requests, ssl pinning helps keep this private.
 - Phones are more susceptible, example : govt spying by pushing mal root cert in public wifis unpinned apps handed over creds to attacker.
 Tools: Burp, proxyman(mac only), mitmproxy, charles proxy, fiddler etc.  
+
 **How to bypass**
 - check if pinning is in place Mobsf->Network security--> Pin set or not Or check res/xml/network_security_config.xml
--   
   
+**Dynamic analysis with Mobsf**  
+https://mobsf.github.io/docs/#/dynamic_analyzer_docker  
+requires root and access to /system which is denied in latest API 30+ - additional steps or a device is good  
+Mobsf-->Start dynamic analysis  
+try both older app and newer versions - helps if any exported activities with flags/sensitive info- nothing much  
+configure burp on mobsf to capture requests for analysis  
+
+
+
  
 
 
