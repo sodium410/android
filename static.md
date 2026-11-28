@@ -143,14 +143,66 @@ So for music app services form majority, for banking app activity as everything 
 No, a Service does not have a user interface (UI) A Foreground Service must display a notification in the status bar (like a music player controller or a file download progress bar).  
 However, the Android System UI draws that notification—the Service just sends text and icons to the system.  
 
-**Manual Static analysis.**  
+## Manual Static analysis.    
 apktool d test.apk     //decompile with apktool can use jadxui.  
 Check the AndroidManifest.xml and other files for secrets, exported activities, backup, strings.  
 
 **How to find hardcoded strings**.  
 often found in resources/strings.xml. 
-can also be found in activity source code. 
+can also be found in activity source code.  
 Threat vectors: login bypass if creds leaked,urls exposed, api keys exposed, firebase urls firebase.io.  
+
+Resources->Res-Values->strings.xml and xmls.xml --- reveals aws keys and flags.  
+Jadx text search - search through all of source code - search for http://, aws, password, key, firebase.io, sql etc.  
+search both- code search results differs from values in strings resources  
+
+**Flag1 to 4 of injured android static analysis**.  
+In the source code - b3nac.injurendroid - is the main one to look for.  
+Exported activities can be accessed anywhere from the phone.  
+adb shell -- am start b3nacinjuredadnroid./b25lActivity.  
+flag3 - strings.  
+flag4 -- flag4 activity search for the string in code search and decode the base64.  
+Jadx do renames the classes during decompilation and those are reflected in the decompiled code.  
+
+**Enumerating AWS Storage buckets via static analysis.**  
+aws id and secret in the strings.xml.  
+cloud_enum. - doesnt work s3 could be deleted.  
+use awscli to access the bucket with creds exposed in strings.xml.  
+
+**Enumerating firebase databases via Static analysis.**  
+json trick with firebase url.  
+https://injuredandroid.firebase.com in flag8activity.  
+firebase enum github - install  
+python firebaseEnum.py -k injuredandroid.  //we also have an url so can use that k is the keyword  
+https://injuredandroid.firebaseio.com/.json.  -- denied.  
+https://injuredandroid.firebaseio.com/flags/.json.  -- flags dir name found in the source code of flag8activity encoded.  
+
+**Automated analysis using Mobsf.**  
+static analysis, hardcoded secrets and more..install run it.  
+docker pull opensecurity/mobile-security-framework-mobsf:latest  
+docker run -it --rm -p 8000:8000 opensecurity/mobile-security-framework-mobsf:latest  
+Default username and password: mobsf/mobsf  
+
+# Android Dynamic analysis.  
+**Introduction to SSL Pinning**  
+SSL pinning - hardcoding public cert/public key hash of backend web server to prevent mitm interception  
+key pinning is recommended if cert pinned if cert expired then app stops comms with backend. with key if expired can continue to use same cert just extend expiry  
+Why SSL pinning - user downloads fake app that installs malicious root cert on device, attacker can silently capture bank app creds, 
+ok why not ssl pinning for laptops ? 
+- workplace security such as firewalls and proxies can't enforce policies
+- tried and failed HPKP locked users out of website for months.
+- on phone no browser inspect to view apps traffic requests, ssl pinning helps keep this private.
+- Phones are more susceptible, example : govt spying by pushing mal root cert in public wifis unpinned apps handed over creds to attacker.
+Tools: Burp, proxyman(mac only), mitmproxy, charles proxy, fiddler etc.  
+**How to bypass**
+- check if pinning is in place Mobsf->Network security--> Pin set or not Or check res/xml/network_security_config.xml
+-   
+  
+ 
+
+
+
+
 
 
 
