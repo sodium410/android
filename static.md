@@ -217,11 +217,76 @@ Better because one click solution to install certificate on the device
 it auto detects the device, click override avd proxy and configure proxy on device  
 since we have burp prof- better to ignore this and go with burp  
 
+**Patching applications using Objection**  
+Frida.re/docs/android  
+github.com/sensepost/objection  - runtime mobile exploration powered by Frida helps assess without jailbreak  
 
+pip3 install frida-tools  //install first then objection  
+pip3 install objection  
 
+objection patchapk --source injuredAndroid.apk  //Need to have the AVD emulator running  
+Creates a new apl file //drag drop this into the emulator for install  - if cert signing errors try manual patching   
 
- 
+**Patching applications manually**  
+apktool d -r InjuredAndroid.apk  // d not decompile resources  
+InjuredAndroid->Lib->x86_64->  //check app cpu architecture  
+Check the API architecture of the emulator device  //on emulator device list  
+Download the Frida gadget from github for the device cpu version  
+https://github.com/frida/frida/releases/download/15.1.1/frida-gadget-15.1.1-android-x86_64.so.xz  
+Copy the .so file into the x86_64 folder before copying rename it to libfrida-gadget.so  
+Add reference to frida-gadget to SMALI code, in a known exported activity or otherwise accessible Activity (usually MainActivity.smali, or OnboardingActivity.smali):  
+add this best to main activity, constructor before return void  
+const-string v0, "frida-gadget"  
+invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V  
+Recompile the app - apktool b <target.apk> -o <output_file.apk> (in this case target.apk points to the folder you decompiled in step #1)  
+Sign with your key, and zipalign the app  
 
+On newer versions of the Android OS, jarsigner is no longer the recommended method for signing an APK. I recommend using apksigner to sign the APK. The process is as follows (and can be found in this github post on apksigner usage https://stackoverflow.com/questions/10930331/how-to-sign-an-already-compiled-apk, the 2nd answer)
+
+How to sign application using apksigner:  
+
+Step 1: Generate keystore  
+keytool -genkey -v -keystore my.keystore -keyalg RSA -keysize 2048 -validity 10000 -alias app  
+Step 2: Zipalign the APK (The APK must be zipaligned before signing as outlined in https://developer.android.com/tools/apksigner  
+zipalign -p 4 my.apk my-aligned.apk  
+Step 3: Sign the application  
+apksigner sign --ks-key-alias app --ks my.keystore my-aligned.apk  
+Step 4: Verify the application  
+apksigner verify my-aligned.apk  
+
+Good Article on Android App Patching Process: https://koz.io/using-frida-on-android-without-root/  
+Frida Gadget Documentation: https://frida.re/docs/gadget/ & Frida Releases: https://github.com/frida/frida/releases  
+
+Install the signed app to the device  
+Start the app- blank screen good - the injected libfrida-gadget.so library has opened a tcp socket waits for connection from frida  
+objection explore  //pics the device and app  
+android sslpinning disable  //disable ssl pinning  
+
+**Dynamic analysis - Final notes and vectors**  
+objection explore  //connects app to frida socket and resumes from blank screen  
+android   clipboard  //monitor clipboard  
+android memory dump all  
+android sqlite connect test.db  
+android ? lot of options  
+
+Check if firebase creds stored on device storage after install  
+Check logcat logs and start browsing app to see if anything sensitive in logs  
+browse sdcard and storage for sensitive data  
+
+Additional tool: https://sqlitebrowser.org/ DB Brower for SQLite.  
+
+**Frida Codeshare**  https://codeshare.frida.re  
+singele script for sslbypass, jailbreak detection evasion etc  
+Download the universal ssl bypass and save it as .js  
+Can also try objection explore -s "android root disable"  /to evade root detection  
+objection explore --startup-script sslpinuniverbypass.js  
+
+**Common issues - Cant decode resources**  
+invalid resource directory name -- common error when dealing with kotlin application  
+Kotlin uses app version 2  
+objection patchapk -s blah.apk --use-aapt2  //this fixes it  
+
+**Android Bug bounty hunt**  
 
 
 
