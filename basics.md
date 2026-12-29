@@ -4,16 +4,25 @@ Pmary hardware architecure used in majority android devices is ARM - Advanced RI
 ARM is a type of chip architecture that focuses on being physically small and using the least amount of electricity as possible to do the work it is instructed.  
 
 **Android Plaform stack** consists of 6 components  
-Linux kernel -- wifi, display, audio, keypad, bluetooth, USB, camera  
-Hardware Abstraction layer(HAL) -- software layer for interacting with the hardware components  
+<img width="446" height="434" alt="image" src="https://github.com/user-attachments/assets/235276c0-bc3b-4a44-89d8-86205a96b887" />
+System apps -- preinstalled apps - phone, messages, play store, calendar etc 
+java API/Android framework -- This component provides software tools and interfaces for building Android applications example: activity, resource,locataion manager, content providers.  
+Native C/C++ libraries -- Android components like ART and HAL are created using native code, and in order for these components to work,  
+access to native libraries is needed. Applications can access these libraries through the Java Native Interface (JNI)  
 Android Runtime -- 
 is the managed runtime environment used by the Android operating system to execute applications.  
 can execute apps packaged in .dex dalvik executable format - maintains backward compatibility with applications originally built for Dalvik  
 Dalvik was the default runtime environment in Android versions prior. It was eventually replaced by the Android Runtime (ART)  
-Native C/C++ libraries -- Android components like ART and HAL are created using native code, and in order for these components to work,  
-access to native libraries is needed. Applications can access these libraries through the Java Native Interface (JNI)  
-java APi framework -- This component provides software tools and interfaces for building Android applications example: activity, resource,locataion manager, content providers  
-System apps -- preinstalled apps - phone, messages, play store, calendar etc  
+Hardware Abstraction layer(HAL) -- software layer for interacting with the hardware components(Android runtime uses HAL to access hardware, HAL in turn uses kernel to access hardware)  
+Linux kernel -- Drivers for wifi, display, audio, keypad, bluetooth, USB, camera and power management, vuln still apply if any for kernel - but when testing app - we normall dont oo into device kernel version - because apps are build for android versions not kernel version.  
+
+Say you try to click a pic using camera the flow is like this..  
+Camera app(Run by Android runtime)->Android API framework -> System services->HAL->Kernel
+ <img width="358" height="331" alt="image" src="https://github.com/user-attachments/assets/34c0f88d-e06f-4ddd-9136-0a4c8d18b2e1" />
+ System Service (CameraService). This native C++ service runs continuously in the background as part of the OS. It receives the Binder message, verifies your app has the CAMERA permission, and ensures another app isn't already hogging the lens.  
+
+Question - why framework API say activity manager if we already writing code for UI how it looks  
+The Activity API acts as the bridge between your custom UI code and the Android operating system, telling the OS when to draw your screen, send it touch events, or pause it when a phone call arrives.  
 
 **Rooting**  
 Android flash storage has 2 portions -- /system/ OS parition, and /data/ -- used for user data and application installs  
