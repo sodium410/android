@@ -286,7 +286,15 @@ invalid resource directory name -- common error when dealing with kotlin applica
 Kotlin uses app version 2  
 objection patchapk -s blah.apk --use-aapt2  //this fixes it  
 
-**Android Bug bounty hunt**  
+<Details>
+  <summary>Android Bug bounty hunt</summary>
+  
+  test
+  test
+  test
+  </Details>
+
+
 
 
 
