@@ -127,7 +127,7 @@ local SQLite databases, the device's internal or external storage, or even on a 
 Activity-->CursorLoader-->ContentResolver-->ContentProvider-->Data Storage  
 Content Providers, along with the permissions required to access the provider's data, must be declared in the **AndroidManifest.xml** file.  
 
-**Intents**  
+**Intents** say to communicate from one activity to other  
 Intents are messaging objects used by applications or the Android system to request actions from other components such as Activities, Services, and Broadcast receivers.  
 starting an activity -- navigating from list of contacts to specific selected contact  
 starting a service --Downloading a file in the background  
@@ -137,9 +137,9 @@ Implicit Intents -- Implicit Intents are used when we don't know the exact targe
 In addition, Intents can also carry data between components in the form of key-value pairs called Extras - putExtra().  
 
 Understanding and analyzing Intents while assessing an application is crucial—not only for  
-gaining insight into the app’s flow but also for identifying potential security bypasses
-
-**Binders**  
+gaining insight into the app’s flow but also for identifying potential security bypasses.  
+ 
+**Binders**(Say whatsapp wants to access contacts stored in contacts app, IPC is used under the hood for interprocess comms)  
 The Binder is Android's core Interprocess Communication (IPC) mechanism, enabling efficient and secure communication between different processes.  
 remote service can refers to a service running within the same application but in a different process  
 Binders are not declared in the manifest file directly, as they are a part of the Service implementation.  
@@ -161,11 +161,11 @@ system images that only include Google APIs will allow elevated privileges (root
 
 Other Emulators -- Corellium - both Android and iOS with web based interface, Genymotion, Bluestacks, NoxPlayer, Memu PLay, LDplayer  
 
-**Android Debug Bridge**  //part of Android studio install  
+**Android Debug Bridge** like a shell to interact with android OS //part of Android studio install  
 ADB is a versatile command-line tool that enables communication between a computer and a device.  
 shell to the device emulated  
 allows developers to perform tasks like installing and debugging applications, transferring files between the host computer and the device  
-apt-get install adb -- can also be installed on windows and ios  
+apt-get install adb -- can also be installed on windows and ios withou studio as seperate component  
 adb start-server   /facilitates ineraction between adb client shell and adb daemon on the emulated device  
 adb devices -- list devices  
 adb push ./test.apk /sdcard/Download/    -- copy file to device  
