@@ -205,6 +205,8 @@ requires root and access to /system which is denied in latest API 30+ - addition
 Mobsf-->Start dynamic analysis  
 try both older app and newer versions - helps if any exported activities with flags/sensitive info- nothing much  
 configure burp on mobsf to capture requests for analysis  
+<details>
+<summary>**Intercepting Network traffic**</summary>
 
 **Burp setup and bypass ssl pinning**  
 install burp, copy burp ca into the phone drag drop install cert  
@@ -286,14 +288,9 @@ objection explore --startup-script sslpinuniverbypass.js
 invalid resource directory name -- common error when dealing with kotlin application  
 Kotlin uses app version 2  
 objection patchapk -s blah.apk --use-aapt2  //this fixes it  
+</Details>
 
-<Details>
-  <summary>Android Bug bounty hunt</summary>
-  
-  test
-  test
-  test
-  </Details>
+
 
 
 
