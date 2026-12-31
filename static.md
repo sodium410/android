@@ -313,8 +313,39 @@ MASTG - is mainly android app client side focused no server side checks for whic
 **Exploiting exported activities**  
 android:exported="true" in the android manifest.xml file with an intent filter  
 Example attack: sensitive account activity is exported, malicious app can access it without auth/creds  
+If an app targets Android 12 OR SDK>=31 or higher and defines an <intent-filter> without specifying android:exported="true" or android:exported="false", the app will fail to compile and the Android OS will block its installation.  
+Prior to <=30 or <=Android11 -- activity with intent filters are by default exposed  - accidental exposure  
 
+adb shell am start ActivityName, just put / before the last org.chromium.webview_shell/.WebViewBrowserActivity  
+can also pass action and category values defined in intent filter to check if the results differ.  
 
+**Exploiting exported services**  
+just search for service in the manifest and see if exported.  
+example, say a backup service is exported, attacker can run backup service which accepts path and action, attacker can run it to export backup to shared folder and read contents  
+Or the service that allows invoice downloads  
+adb shell am startservice -n com.victim.app/.services.AccountMaintenanceService --es "ACTION" "BACKUP_DB" --es "DEST_PATH" "/sdcard/Download/stolen_db.sqlite"  
+
+**Exploiting exported broadcast receivers**  
+example attack - the developer blindly trusts the incoming broadcast Intent to change the users email  
+search for receiver check if exported and Notice there is no android:permission="..." restricting who can send this broadcast.  
+tricky, the receivers need not be in manifest, can be inside exported activities source code as custom receviers defined in intentfilters example: registerReceiver(customReceiver, newIntentFilter("com.insecureahop.CUSTOM_INTENT")); - here com.insecuresho.CUSTOM_INTENT is the custom receiver name.  
+
+adb shell am start com.insecureshop/.AboutUsActivity  
+adb shell am broadcast -a com.insecureshop.CUSTOM_INTENT --es web_url "http://soda.com"  
+
+If directly exported in manifest then below should work.  
+adb shell am broadcast -a com.victim.app.ACTION_UPDATE_EMAIL -n com.victim.app/.receivers.AdminCommandReceiver --es "NEW_EMAIL" "attacker@evil.com"  
+
+**Exploiting Android Deep Links**  
+are less secure compared to app links.  
+special type of links that can be handled by an app defined as wa://profile/1234 when shared over sms, clicking it will open whatsapp profile or something like that  
+Starting API31 or Android 12, deep links are tied to a specific domain  
+Attacks: arbitrary URL opening in Webview, Insecure parameter handling to XSS/RCE/XSRF/Path traversal  
+Can use owasp scripts to list deep links and app links  
+Search for android:scheme  - usually under an activity - then check the source code for what parameter it expects  
+adb shell am start -W "insecureshop://com.insecureshop/web?url=google.com"  
+
+**Exploiting Android Data Storage**  
 
 
 **Questions** ... 
@@ -336,7 +367,33 @@ OWASP MASTG is client side focused to address risks associated with android such
  5. What do bad actors look for ?
     exported activities, exported services, exported content providers, deeplink hijacking, exported broadcast receivers, R/W from external storage, World R/W files in external storage, sensitive data in internal files, sensitive data in databases, sensitive data output to logs, sensitive data sent via notification, sensitive data copied to clipboard, use of insecure 3rd party libraries, insecure webviews, hardcoded tokens/keys, injection via IPC, unencrypted http comms, custom insecure crypto  
 
-    
+6. MinSDK vs TargerSDK ?
+  minSdkVersion controls whether a phone is allowed to install the app at all, while targetSdkVersion tells the phone's OS which Android security rules and behaviors to enforce while running that app.
+If minSDK is 26(Android 8) and TargetSDK is 30(Android11), app doesnt insall on device lower than SDK26, if latest say SDK35 then it relaxes certain security restrictions so the older app doesnt crash.
+When Google introduces a breaking security restriction (like requiring android:exported, blocking cleartext HTTP traffic, or enforcing Scoped Storage), it doesn't force existing apps to break overnight. Instead, Android checks the app's targetSdkVersion at runtime
+
+7. So Does the phone come with multiple SDK to support backward compatibility ?
+  No - android phone contains a single SDK,but includes if/else compatibility checks inside that checks apps target SDKversion
+// Simplified example of how Android's single framework handles backward compatibility
+if (app.targetSdkVersion >= 28) {
+    blockCleartextHttpTraffic(); // Enforce modern Android 9+ security rule
+} else {
+    allowCleartextHttpTraffic(); // Preserve legacy Android 8 behavior so old apps don't crash
+}  
+
+8. Why do we need to use activity, services, content providers etc since we already have the code, are they like containers ?
+Yes, you hit the nail on the head—Activities, Services, Broadcast Receivers, and Content Providers are standardized lifecycle "containers" (or entry points) that allow the Android OS to start, pause, kill, and communicate with specific parts of your code.
+
+<img width="735" height="677" alt="image" src="https://github.com/user-attachments/assets/e428d253-ff11-4236-ad05-212643f0c0fa" />
+
+
+10. 
+
+
+
+
+
+   
 
 
 
