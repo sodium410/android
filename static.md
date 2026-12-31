@@ -207,10 +207,10 @@ try both older app and newer versions - helps if any exported activities with fl
 configure burp on mobsf to capture requests for analysis  
 
 <details>
-<summary><h2>Intercepting Network traffic</h2></summary>
+<summary><h2>Intercepting Network traffic and SSL Pinning bypass</h2></summary>
 
 **Burp setup and bypass ssl pinning**  
-install burp, copy burp ca into the phone drag drop install cert  
+install burp, copy burp ca into the phone drag drop install cert(Convert .der to .pem for android compatibility and push it into device adb push ./burp.pem. and move it to /system/etc/security/cacerts/     
 configure phone proxy to burp and open browser on device to see if traffic hits burp  
 If NO ssl pinning - the target app should work fine though burp and traffic should appear proxy logs  
 If SSL Pinning the app should crash  
@@ -218,20 +218,28 @@ If SSL Pinning the app should crash
 
 **Proxyman usage**  
 Better because one click solution to install certificate on the device  
-it auto detects the device, click override avd proxy and configure proxy on device  
+it auto detects the device, click override avd proxy and configure proxy on device   
 since we have burp prof- better to ignore this and go with burp  
 
 **Patching applications using Objection**  
 Frida.re/docs/android  
+learnfrida.info  
 github.com/sensepost/objection  - runtime mobile exploration powered by Frida helps assess without jailbreak  
 
-pip3 install frida-tools  //install first then objection  
+pip3 install frida-tools  //install first then objection frida --version  
 pip3 install objection  
 
 objection patchapk --source injuredAndroid.apk  //Need to have the AVD emulator running  
 Creates a new apl file //drag drop this into the emulator for install  - if cert signing errors try manual patching   
 
-**Patching applications manually**  
+**Patching with Frida and its scripts**  
+https://github.com/JoanMengibarPrats/Android-SSL-Pinning-Bypass-Guide  
+https://codeshare.frida.re/browse  
+run one of the scripts after running the frida server  
+frida-ps -Ua  //list runnng apps with process id  
+frida --codeshare akabe1/frida-multiple-unpinning -U -p PROCESSIDOFAPP
+
+**Patching applications manually** - manual could break if signing detection in place   
 apktool d -r InjuredAndroid.apk  // d not decompile resources  
 InjuredAndroid->Lib->x86_64->  //check app cpu architecture  
 Check the API architecture of the emulator device  //on emulator device list  
@@ -245,7 +253,7 @@ invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
 Recompile the app - apktool b <target.apk> -o <output_file.apk> (in this case target.apk points to the folder you decompiled in step #1)  
 Sign with your key, and zipalign the app  
 
-On newer versions of the Android OS, jarsigner is no longer the recommended method for signing an APK. I recommend using apksigner to sign the APK. The process is as follows (and can be found in this github post on apksigner usage https://stackoverflow.com/questions/10930331/how-to-sign-an-already-compiled-apk, the 2nd answer)
+On newer versions of the Android OS, jarsigner is no longer the recommended method for signing an APK. I recommend using apksigner to sign the APK. The process is as follows (and can be found in this github post on apksigner usage https://stackoverflow.com/questions/10930331/how-to-sign-an-already-compiled-apk, the 2nd answer).  
 
 How to sign application using apksigner:  
 
