@@ -207,7 +207,7 @@ try both older app and newer versions - helps if any exported activities with fl
 configure burp on mobsf to capture requests for analysis  
 
 <details>
-<summary><b>Intercepting Network traffic</b></summary>
+<summary><h2>Intercepting Network traffic</h2></summary>
 
 **Burp setup and bypass ssl pinning**  
 install burp, copy burp ca into the phone drag drop install cert  
