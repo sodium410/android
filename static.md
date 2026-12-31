@@ -211,6 +211,7 @@ install burp, copy burp ca into the phone drag drop install cert
 configure phone proxy to burp and open browser on device to see if traffic hits burp  
 If NO ssl pinning - the target app should work fine though burp and traffic should appear proxy logs  
 If SSL Pinning the app should crash  
+<img width="563" height="218" alt="image" src="https://github.com/user-attachments/assets/f72f8096-2b3f-4d19-9b09-fd1df3e0895d" />
 
 **Proxyman usage**  
 Better because one click solution to install certificate on the device  
