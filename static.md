@@ -22,6 +22,8 @@ if package name is not known try adb shell pm list packages | grep myapp  // to 
 Once path confirmed download the apk -- adb pull /data/app/com.example.myapp-1/base.apk .  
 
 ## Disassembling the APK   
+<img width="1034" height="618" alt="image" src="https://github.com/user-attachments/assets/a7e1eb02-75bd-4589-be27-983ff15da757" />
+
 analyze the content of an APK file by using tools to decompile the app's source code to a more human-readable language,  
 then decode the assets and resources to read any configuration files.  
 APKTool allows us to decode the APK's resources, also supports rebuilding the APK after changes have been made.  
@@ -299,7 +301,42 @@ Kotlin uses app version 2
 objection patchapk -s blah.apk --use-aapt2  //this fixes it  
 </Details>
 
+**OWASP MASTG**
+download the owasp mastg checklist for android from https://mas.owasp.org/MASTG/tests/#android and map it to specific masvs and maswe in additional columns of excel or csv  
+this returns well organized checklist plus MASWE and MASTG referencs.  
+MASTG - mobile app secu testing guide - checklist methodology  
+MASVS - verification standard - standard security benchmark for each category such as storage, crypto etc  
+MASWE - weakness enumeration - lists the potential weaknesses deviating from standard etc, actual vuln  
+MASTG has more rows than MASWE because the same vuln class multiple places checked.  
+MASTG - is mainly android app client side focused no server side checks for which owasp was should be referered  
 
+**Exploiting exported activities**  
+android:exported="true" in the android manifest.xml file with an intent filter  
+Example attack: sensitive account activity is exported, malicious app can access it without auth/creds  
+
+
+
+
+**Questions** ... 
+
+1. What is external storage - anything outside of private sandbox such as /data/data/packagename - stricly private  
+/storage/emulated/0/Android/data/packagename - semi-private, earlier was accessible via folder view now restricted but still exposed when plugged into a PC via USB 
+/storage/emulated/0/Downloads/ (or Documents, Pictures). --- all shared folders
+
+2. Why OWASP MASTG doesnt include checks for web attaks
+OWASP MASTG is client side focused to address risks associated with android such as insecure storage, crypto, ipc flaws. should refer wstg and api guides for server side attacks
+
+3. MASTG-TEST-0202 is already covered in MASTG-TEST-0200 checking extenally written files for sensitive and if they are encrypted why seperate check
+  200 is dynamic analysis and 202 is static, if a flow is not executed during run any files written by hidden flow are missed or say the app deletes files during run after use etc
+
+ 4. The mindset for android app attack must change compared to web attack - guess why?
+  rogue app can steal files/abuse other apps if weak, think app-to-app and not client to server, client side hardenings checked to reduce exposure if phone lost/hacked,
+  The attack surface changes - hardcoded secrets which can be abused to access other users data, weak crypto - mim other users app traffic in same network easy, tamper client side protections with frida say for coupns etc.  
+
+ 5. What do bad actors look for ?
+    exported activities, exported services, exported content providers, deeplink hijacking, exported broadcast receivers, R/W from external storage, World R/W files in external storage, sensitive data in internal files, sensitive data in databases, sensitive data output to logs, sensitive data sent via notification, sensitive data copied to clipboard, use of insecure 3rd party libraries, insecure webviews, hardcoded tokens/keys, injection via IPC, unencrypted http comms, custom insecure crypto  
+
+    
 
 
 
