@@ -346,7 +346,17 @@ Search for android:scheme  - usually under an activity - then check the source c
 adb shell am start -W "insecureshop://com.insecureshop/web?url=google.com"  
 
 **Exploiting Android Data Storage**  
+r/w in external or internal storage, sensitive data in logs/notifications/clipboard/internal storage  
+Available storages  
+App specific storage - files removed on uninstall, files meant for your apps use only, other apps cant access, can be /data or dedicated folder on external storage uses methods such as geFilesDir(), getCacheDir(), getExternalFilesDir or getExternalCacheDir methods  
+Shared storage - files intended to be shared with other apps, uses mediastore API method, permissions required to read external storage
+Preferences - key value pairs.  
+Databases -- structured data - can use sqlite browser to browse the local sqlite if any used by the app   
+Things to check, check whats stored in private, shared and other places before after and during app usage  
 
+**Exploiting SQL injections**  
+search for content providers  database references and bad coding practices in the source code  
+can be an injection on the local sqlite stored in private storage or the backend server sql  
 
 **Questions** ... 
 
@@ -387,6 +397,7 @@ Yes, you hit the nail on the head—Activities, Services, Broadcast Receivers, a
 <img width="735" height="677" alt="image" src="https://github.com/user-attachments/assets/e428d253-ff11-4236-ad05-212643f0c0fa" />
 
 
+9. What is the Ghost framework for android- set of tools to operate connected android on top of say adb and other tools.  
 10. 
 
 
