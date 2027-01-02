@@ -398,7 +398,8 @@ Yes, you hit the nail on the head—Activities, Services, Broadcast Receivers, a
 
 
 9. What is the Ghost framework for android- set of tools to operate connected android on top of say adb and other tools.  
-10. 
+10. Is SSL pinning enabled for browsers - no not really since its built to communicate with target web servers, so for burp 1st thing check if browsable then ssl bypass check proxy erorrs on burp dashboard  
+11. 
 
 
 
