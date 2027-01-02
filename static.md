@@ -358,6 +358,34 @@ Things to check, check whats stored in private, shared and other places before a
 search for content providers  database references and bad coding practices in the source code  
 can be an injection on the local sqlite stored in private storage or the backend server sql  
 
+**OWASP demos for Android 96 demos available - solve these for understanding using a vulnerable apps provided by owasp**  
+not necessary to find whats found in demos, just to follow the steps and get used to it..  
+
+<details>
+  <summary><h2>AndroGoat Findings</h2></summary>
+
+  Start Android visual studio->start the device as root google api no playstore  
+  adb root, adb shel whoami //connect to device shell as root  
+  adb install AndroGoat.apk  
+  Start Burp and install burp cert to device and test with chrome first.  
+  On device goto network setting edit and add proxy with IP of base machine not the 127.0.  
+  on burp listen on all interfaces  
+  browse chrome - cert error.  
+  adb push cacert.der /Storage/Download and goto settings on phone install copied ca it works chrome worked  
+  
+  
+**Static analysis**  
+1. network_security_confi.xml --- allows clearTexttrafficpermitted=true  
+</details>
+
+Insecure data storage 
+1. shared preferernces stores username pass in cleartext
+2. shared preferences - scores.xml can be modified to pass, however live modification failed so download and then push it back it worked took udpated values even though live edit cat showed updated value the app probably used cached better to always pull edit and push the file back
+3. 
+
+
+
+
 **Questions** ... 
 
 1. What is external storage - anything outside of private sandbox such as /data/data/packagename - stricly private  
